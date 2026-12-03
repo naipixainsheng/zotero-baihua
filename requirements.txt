@@ -1,16 +1,25 @@
 # zotero-baihua 本仓库脚本自己直接依赖的包（Python 3.12）
 #
-# 装法：
+# 装法（国内网络慢就加镜像）：
 #     pip install -r requirements.txt
+#     pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 #
-# 注意这里 **不含 pdf2zh_next / BabelDOC** —— 那两个属于「pdf2zh 服务端」的独立环境，
-# 版本必须按服务端自己的 requirements 锁（当前固定 pdf2zh_next==2.10.2 / BabelDOC==0.7.1
-# / PyMuPDF==1.28.2）。把 pdf2zh_next 装进本环境反而会和这里的 PyMuPDF 版本打架。
+# 为什么这里 **不含 pdf2zh_next / BabelDOC**
+#   那两个属于「pdf2zh 服务端」的独立环境，版本由服务端自己的 requirements 决定，
+#   按它锁就行，别拷到这里。把 pdf2zh_next 装进本环境反而会和这里的 PyMuPDF 版本打架。
+#   参考：本机实测可用的服务端环境是 pdf2zh-next 2.9.0 + BabelDOC 0.6.2 + PyMuPDF 1.25.2，
+#   但**不同版本都能跑**，以服务端自己锁的为准。
 #
-# run_translate.py 需要一个装了 pdf2zh_next 的解释器，用环境变量 PDF2ZH_PYTHON 指过去：
-#     set PDF2ZH_PYTHON=F:\...\PDF_Translator\env\python.exe
-# 其余子命令（build / verify / qa / deep / revise / fixtext）用本环境的解释器即可。
+# translate 怎么找那个解释器
+#   用环境变量 PDF2ZH_PYTHON 指到服务端解释器，或 PDF2ZH_HOME 指到服务端根目录：
+#       $env:PDF2ZH_PYTHON = "C:\...\PDF_Translator\env\python.exe"
+#   其余子命令（build / verify / qa / deep / revise / fixtext）用本环境的解释器即可。
+#
+# 版本下限为什么是这个
+#   pymupdf  1.28 起 page.annots() 在成品 PDF 上会段错误（见 SKILL.md §9），
+#            仓库里已统一改用 util.count_annots() 绕开；1.25–1.29 都实测可用。
+#   numpy    verify.py 逐像素比对要 import numpy，从来没装过会直接 ImportError。
 
-pymupdf>=1.28.0,<1.29      # 核心：读写 PDF。1.28.2 为实测基线
+pymupdf>=1.25,<1.30        # 核心：读写 PDF。实测基线 1.28.2，1.25.2 也通过全部测试
 numpy>=1.26                # verify.py 逐像素比对要 import numpy
 pypdf>=5.0                 # 可选：只在 pymupdf 数不出页数时兜底

@@ -12,6 +12,8 @@ job.json
 *.jpeg
 *.webp
 *.zip
+# 例外：README 的效果预览图是仓库内容，不是产物
+!docs/*.png
 
 # ---- 中间件 ----
 spec_*.json
