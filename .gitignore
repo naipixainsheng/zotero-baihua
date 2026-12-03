@@ -3,6 +3,7 @@ zotero_auth.json
 *.key
 *.pem
 .env
+job.json
 
 # ---- 输出与产物 ----
 *.pdf
@@ -31,5 +32,9 @@ desktop.ini
 .DS_Store
 
 # ---- 下划线开头的探针 / 临时 / 归档（不属于正式流程） ----
+# 例外：下面三个是 SKILL.md 引用的核心工具与可复跑证据，必须跟着仓库走
 _*.py
+!_scan_untranslated.py
+!_bench_models.py
+!_bench_revise_v2.py
 _*/

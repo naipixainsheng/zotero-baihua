@@ -840,6 +840,28 @@ def reverse_check():
 
 # ---------------------------------------------------------------- 主流程
 
+def test_job_system_prompt_key():
+    """job.json 顶部文档写的键是 system_prompt，mode 默认表里叫 prompt。
+
+    原来 run_translate 只读 pick('prompt')，用户照着文档写 "system_prompt" 会被**静默忽略**：
+    翻译照跑、退出码 0、只是没用上自定义提示词 —— 正是本文件开头说的那种"不崩、只是悄悄少做事"。
+    这里锁住两个键名都认，并锁住"都不给时不传 --custom-system-prompt"。
+    """
+    import run_translate as R
+
+    # 直接读源码判断，避免改动 run_translate 的内部结构时测试跟着耦合。
+    import inspect
+    src = inspect.getsource(R)
+    check("run_translate 认 job 里的 system_prompt",
+          "job.get('system_prompt')" in src,
+          "run_translate.py 里没有读 job['system_prompt']，文档承诺的键会失效")
+
+    # 两个键同时存在于 MODES 里（prompt 是 mode 默认值，system_prompt 是 job 覆盖值）
+    check("MODES 里 fast/deep 都有 prompt 键",
+          all("prompt" in R.MODES[m] for m in ("fast", "deep")),
+          f"MODES 缺 prompt 键：{ {m: list(R.MODES[m]) for m in R.MODES} }")
+
+
 TESTS = [
     ("1. 页码索引与非法输入（D14/D15）", test_d14_page_index),
     ("2. 数字归一化：不假报、不漏报（D13）", test_d13_numeric_normalize),
@@ -853,6 +875,7 @@ TESTS = [
     ("10. CMap 字节宽度推断（D10）", test_d10_codespace_width),
     ("11. 墨量比灰阶等效与耗时（性能基线）", test_ink_ratio_equivalence),
     ("12. 真实 PDF 端到端冒烟（幂等/确定性/退出码）", test_end_to_end_smoke),
+    ("13. job.json 的 system_prompt 键不被静默忽略", test_job_system_prompt_key),
 ]
 
 

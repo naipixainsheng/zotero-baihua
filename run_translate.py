@@ -260,7 +260,9 @@ def main(job_path, prefs=None):
         argv += ['--no-mono']
 
     # ---- 深度版专属：更强提示词 / 术语表 / 术语留存 / 思考强度 / 温度 ----
-    prompt = pick('prompt')
+    # job 里的键名是 system_prompt（见本文件顶部用法），mode 默认里叫 prompt；
+    # 原来只读 prompt，写 "system_prompt" 会被静默忽略，这里两个都认。
+    prompt = pick('prompt') or job.get('system_prompt')
     if prompt:
         argv += ['--custom-system-prompt', prompt]
     gloss = find_glossary(job, job['src'])

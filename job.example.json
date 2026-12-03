@@ -1,0 +1,39 @@
+{
+  "_说明": "复制成 job.json 改路径即可：python pipeline.py translate job.json",
+  "_必填键": "src / out_dir",
+
+  "src": "C:\\path\\to\\paper.pdf",
+  "out_dir": "C:\\path\\to\\output",
+
+  "mode": "fast",
+  "_mode": "fast = 省钱快速版；deep = 深度版（学术翻译提示词 + 翻表内文字 + 低温）",
+
+  "_pages": "只译部分页时写，例如 \"2-3,7\"；不写 = 全书",
+  "pages": "",
+
+  "_model": "留空走 mode 默认（deepseek-v4.1-flash-1017）。想更强：deepseek-v4-pro",
+  "model": "",
+
+  "lang_in": "en",
+  "lang_out": "zh-CN",
+
+  "_产物": "no_dual=true 不生双语对照版；no_mono=false 即保留 mono 中文版",
+  "no_dual": true,
+  "no_mono": false,
+
+  "qps": 8,
+  "thread": 4,
+
+  "_glossary": "术语表 csv 路径。留空则自动找同目录 glossary_<源文件名>.csv",
+  "glossary": "",
+
+  "_网关覆盖": "一般不用填。留空 = 从 Zotero 的 PDF2zh 插件设置里读已激活的那条配置（推荐）。",
+  "_网关覆盖注意": "若填 base_url/api_key 且命中 api.deepseek.com / api.ginka.asia 这类按量计费网关，必须再加 \"i_agree_to_pay\": true，否则拒绝执行。",
+  "base_url": "",
+  "api_key": "",
+
+  "_深度档可选覆盖": "reasoning: low/medium/high；temperature: 0-1；system_prompt: 整体替换翻译提示词",
+  "reasoning": "",
+  "temperature": null,
+  "system_prompt": ""
+}
