@@ -1,5 +1,6 @@
 # ---- 凭据与本地授权 ----
 zotero_auth.json
+secrets.dat
 *.key
 *.pem
 .env

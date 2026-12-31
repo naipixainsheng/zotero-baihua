@@ -1,0 +1,5 @@
+# 桌面版工具箱（desktop/app.py）运行依赖；翻译流水线本身还需要原仓库根目录的 requirements.txt。
+# 仅在 Windows 上运行；推荐 Python 3.12。
+Flask>=3.0
+PyYAML>=6.0
+PyMuPDF>=1.25,<1.31
